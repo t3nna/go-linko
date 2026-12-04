@@ -44,6 +44,7 @@ func initLogger() (*slog.Logger, func() error, error) {
 
 	bufFile := bufio.NewWriterSize(logFile, 1024)
 
+	// writes to the strerr and to the file at the same time
 	mWriter := io.MultiWriter(os.Stderr, bufFile)
 	return slog.New(slog.NewTextHandler(mWriter, nil)), func() error {
 
@@ -85,11 +86,11 @@ func run(ctx context.Context, cancel context.CancelFunc, httpPort int, dataDir s
 	defer cancel()
 
 	if err := s.shutdown(shutdownCtx); err != nil {
-		logger.Printf("failed to shutdown server: %v", err)
+		s.logger.Info(fmt.Sprintf("failed to shutdown server: %v", err))
 		return 1
 	}
 	if serverErr != nil {
-		logger.Printf("server error: %v", serverErr)
+		s.logger.Info(fmt.Sprintf("server error: %v", serverErr))
 		return 1
 	}
 	return 0
