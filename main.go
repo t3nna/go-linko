@@ -69,7 +69,7 @@ func run(ctx context.Context, cancel context.CancelFunc, httpPort int, dataDir s
 
 	defer func() {
 		if err := closeLogger(); err != nil {
-			fmt.Fprintf(os.Stderr, "error when closing logger %w", err)
+			fmt.Fprintf(os.Stderr, "error when closing logger %v", err)
 		}
 	}()
 
