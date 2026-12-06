@@ -47,7 +47,7 @@ func initLogger() (*slog.Logger, func() error, error) {
 
 	bufFile := bufio.NewWriterSize(logFile, 1024)
 
-	infoHandler := slog.NewTextHandler(logFile, &slog.HandlerOptions{
+	infoHandler := slog.NewJSONHandler(logFile, &slog.HandlerOptions{
 		Level: slog.LevelInfo,
 	})
 
