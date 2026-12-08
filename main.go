@@ -26,11 +26,23 @@ func main() {
 	os.Exit(status)
 }
 
+func replaceAttr(groups []string, a slog.Attr) slog.Attr {
+	if a.Key == "error" {
+		err, ok := a.Value.Any().(error)
+		if !ok {
+			return a
+		}
+		return slog.String("error", fmt.Sprintf("%+v", err))
+	}
+	return a
+}
+
 func initLogger() (*slog.Logger, func() error, error) {
 	fName, isLogFile := os.LookupEnv("LINKO_LOG_FILE")
 
 	debugHandler := slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
-		Level: slog.LevelDebug,
+		Level:       slog.LevelDebug,
+		ReplaceAttr: replaceAttr,
 	})
 	if !isLogFile {
 		return slog.New(debugHandler),
@@ -48,7 +60,8 @@ func initLogger() (*slog.Logger, func() error, error) {
 	bufFile := bufio.NewWriterSize(logFile, 1024)
 
 	infoHandler := slog.NewJSONHandler(logFile, &slog.HandlerOptions{
-		Level: slog.LevelInfo,
+		Level:       slog.LevelInfo,
+		ReplaceAttr: replaceAttr,
 	})
 
 	// writes to the strerr and to the file at the same time
