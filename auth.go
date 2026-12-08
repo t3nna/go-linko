@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/pkg/errors"
 	pkgerr "github.com/pkg/errors"
 	"golang.org/x/crypto/bcrypt"
 )
@@ -54,7 +53,7 @@ func (s *server) authMiddleware(next http.Handler) http.Handler {
 
 func (s *server) validatePassword(password, stored string) (bool, error) {
 	err := bcrypt.CompareHashAndPassword([]byte(stored), []byte(password))
-	err = errors.New("new error")
+	// err = errors.New("new error")
 	if err == bcrypt.ErrMismatchedHashAndPassword {
 		return false, nil
 	}
