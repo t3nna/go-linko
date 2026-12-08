@@ -112,6 +112,7 @@ func (s *Store) Lookup(_ context.Context, short string) (string, error) {
 		s.logger.Error("failed to read",
 			"fileName", shortcodeFilepath,
 			"error", err)
+		// err = fmt.Errorf("failed to read ")
 		return "", err
 	}
 	return string(data), nil
